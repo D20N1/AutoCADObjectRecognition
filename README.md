@@ -1,8 +1,8 @@
 # AutoCAD Object Recognition Plugin
 
-AutoCAD .NET plugin that finds and counts every copy of a selected drawing element, even when the element is not a block but just loose lines and circles.
+AutoCAD .NET plugin that finds and counts every copy of a selected drawing element, even when the element is not a block but is drawn from plain lines.
 
-On large electrical plans, symbols such as sockets, switches and luminaires are often drawn as plain geometry instead of blocks, so AutoCAD cannot count them. This plugin replaces counting them by hand.
+Built to replace manual counting on large electrical plans.
 
 https://github.com/user-attachments/assets/e3915de5-cb92-4a2f-914b-94db38587bf6
 
@@ -10,13 +10,14 @@ https://github.com/user-attachments/assets/e3915de5-cb92-4a2f-914b-94db38587bf6
 
 1. Select one instance of the symbol you want to count.
 2. Run the `Lines` command.
-3. The plugin searches the whole drawing for matching geometry, highlights every match and reports the total count.
+3. The plugin searches the whole drawing for matching geometry, changes the color of every match and reports the total count.
 
-Two elements are a match when their geometry agrees:
+Two elements are a match when:
 
-- **Lines:** same linetype, lineweight and length.
-- **Circles:** same linetype, lineweight and radius.
-- **Relative layout:** the distance and angle between the parts are compared, so a copy is found even when it is moved or rotated.
+- **Each line** has the same linetype, lineweight and length.
+- **The lines are arranged the same way:** distances and angles are measured relative to the first line, not to absolute positions, so copies anywhere in the drawing are found.
+
+Circle matching is started in `Functions.cs` but is not finished yet.
 
 ## Tech
 
@@ -30,7 +31,7 @@ Two elements are a match when their geometry agrees:
 |---|---|
 | `Lines/myCommands.cs` | `Lines` command entry point |
 | `Lines/Functions.cs` | Selection, geometry comparison and matching logic |
-| `Lines/FoundObjects.cs` | Containers for the matched components |
+| `Lines/FoundObjects.cs` | Lists of the matched elements |
 | `Lines/myPlugin.cs` | Plugin initialization |
 
 ## Build and run
