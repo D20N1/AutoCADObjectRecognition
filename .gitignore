@@ -1,0 +1,10 @@
+# Visual Studio build output
+bin/
+obj/
+*.pdb
+*.cache
+
+# User-specific settings (contain local paths)
+*.csproj.user
+*.suo
+.vs/
